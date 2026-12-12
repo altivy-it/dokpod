@@ -4,11 +4,11 @@
 - **Verificado em**: 2026-12-11
 - **Avaliação**: ./assessment.md
 - **Correção**: ./fix.md
-- **Resultado**: resolved locally; CI pendente
+- **Resultado**: resolved
 
 ## Evidências
 
 | Verificação | Resultado |
 |---|---|
 | Trivy local das quatro imagens com a política do dokpod | aprovado |
-| Job `Images` no CI do PR #195 | pendente da nova execução |
+| CI completo do PR #195 em `2dd206e` (inclui `Images` e `Installer`) | aprovado |
