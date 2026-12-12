@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM lzocateli/dotnet-sdk:10.0.403-noble-v1 AS build
+FROM lzocateli/dotnet-sdk:10.0.404-noble-v1 AS build
 USER root
 WORKDIR /src
 
