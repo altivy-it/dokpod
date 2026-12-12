@@ -33,7 +33,7 @@ O baseline inicial usa imagens mantidas no projeto público [`lzocateli/containe
 | testes E2E black-box | `lzocateli/playwright-e2e:0.1.0` | pytest/Playwright contra o deployment containerizado |
 | detecção de secrets | `lzocateli/gitleaks:8.30.1` | workspace, diff e histórico no CI |
 | identidade | `lzocateli/keycloak:26.7.0` | serviço Keycloak homologado pelo Dokpod |
-| persistência | `lzocateli/postgresql:18.4-pgvector0.8.6-bookworm` | mesma imagem adotada pelo AltivyNotes, para instâncias independentes do Dokpod e Keycloak |
+| persistência | `lzocateli/postgresql:18.4-pgvector0.8.6-bookworm` | mesma imagem adotada pelo Nodra, para instâncias independentes do Dokpod e Keycloak |
 
 A imagem PostgreSQL inclui pgvector 0.8.6, mas o Dokpod não habilita nem depende dessa extensão. API, BFF, agente Linux e web produzem imagens próprias `dokpod/*`; as imagens acima são bases, toolchains ou serviços de infraestrutura, não substitutos dos artefatos do produto.
 

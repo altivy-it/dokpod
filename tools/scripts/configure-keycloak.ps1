@@ -10,7 +10,7 @@ Secrets são lidos apenas do ambiente ou dos arquivos externos de UserSecrets e
 nunca são exibidos.
 
 .PARAMETER BaseUrl
-URL externa do Keycloak, sem barra final. Padrão: http://localhost:8080.
+URL externa do Keycloak, sem barra final. Padrão: https://localhost:7443 (gateway da plataforma altivy-identity).
 
 .PARAMETER Realm
 Realm administrado. Padrão: dokpod.
@@ -110,7 +110,7 @@ global de identidade. Consulte
 [CmdletBinding(PositionalBinding = $false)]
 param(
     [ValidatePattern('^https?://')]
-    [string] $BaseUrl = 'http://localhost:8080',
+    [string] $BaseUrl = 'https://localhost:7443',
 
     [ValidatePattern('^[a-z0-9-]+$')]
     [string] $Realm = 'dokpod',

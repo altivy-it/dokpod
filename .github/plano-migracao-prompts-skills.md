@@ -129,7 +129,7 @@ Critérios:
 - quatro prompts cobertos, nenhuma regra exclusiva perdida;
 - três novas skills manuais com `user-invocable: true` e
   `disable-model-invocation: true`;
-- nenhum nome novo colide com AltivyNotes na workspace multirraiz;
+- nenhum nome novo colide com Nodra na workspace multirraiz;
 - links recalculados a partir de `SKILL.md`, não reutilizados cegamente;
 - testes negativos: falta de autorização, ADR sem justificativa, revisão
   solicitando escrita e localização sem modo não produzem alteração indevida;

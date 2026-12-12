@@ -4,7 +4,7 @@
 
 O BFF (`backend/apps/Dokpod.Bff`) é a única fronteira HTTP do browser com o plano de controle. Ele inicia o login OIDC, mantém os tokens no servidor, emite somente um cookie técnico de sessão e protege operações mutáveis contra CSRF. O Keycloak continua sendo a autoridade de identidade; a API continua sendo o Policy Enforcement Point (PEP).
 
-A implementação segue a mesma separação de responsabilidades validada no AltivyNotes, mas não copia código nem contratos entre os repositórios.
+A implementação segue a mesma separação de responsabilidades validada no Nodra, mas não copia código nem contratos entre os repositórios.
 
 ## Fluxo de autenticação
 
@@ -47,7 +47,7 @@ O BFF possui relay REST `/api/v1` e relay WebSocket server-side `/hubs`, com o B
 Essa é uma primeira fatia de integração, não o fechamento do fluxo funcional completo: a autorização horizontal por ambiente ainda precisa ser aplicada antes de permitir grupos do hub, e os endpoints de inventário/comandos ainda dependem dos casos de uso do plano de controle.
 A aplicação já possui a porta `IEnvironmentAuthorizationDecider` e o `EnvironmentAccessService`, mas o adapter externo do Keycloak ainda não está registrado na API. O hub deve permanecer sem liberação operacional de grupos até essa decisão ser aplicada por recurso e scope, com falha fechada.
 
-O adapter segue o fluxo UMA usado no AltivyNotes: a API envia ao endpoint de token do realm `dokpod` um `grant_type=uma-ticket`, a `audience` da API e a permissão `resource#scope`, usando o access token recebido do BFF somente no header server-side. Respostas negadas resultam em `Denied`; timeout, transporte indisponível ou JSON inválido resultam em `Indeterminate` e nunca liberam o recurso.
+O adapter segue o fluxo UMA usado no Nodra: a API envia ao endpoint de token do realm `dokpod` um `grant_type=uma-ticket`, a `audience` da API e a permissão `resource#scope`, usando o access token recebido do BFF somente no header server-side. Respostas negadas resultam em `Denied`; timeout, transporte indisponível ou JSON inválido resultam em `Indeterminate` e nunca liberam o recurso.
 
 Configuração da API: `Authentication:Keycloak:Authority`, `Authentication:Keycloak:Audience` e `Authentication:Keycloak:DecisionTimeoutSeconds` (padrão de 15 segundos). A API valida authority absoluta sem query/fragmento, audience não vazia e timeout entre 1 e 30 segundos antes de usar o adapter.
 
@@ -135,9 +135,9 @@ docker run --rm --group-add 0 `
 
 O resultado esperado é a aprovação dos testes de composição do BFF. A validação não substitui o teste E2E com Keycloak real; esse teste permanece bloqueado pela ausência do BFF na stack E2E e da superfície HTTP da API.
 
-## Comparação com AltivyNotes
+## Comparação com Nodra
 
-| Capacidade | Dokpod | AltivyNotes |
+| Capacidade | Dokpod | Nodra |
 | --- | --- | --- |
 | Authorization Code + PKCE | implementado | implementado |
 | Cookie server-side | implementado | implementado |

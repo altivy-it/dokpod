@@ -8,7 +8,7 @@ efêmero fornecido pelo processo. O token nunca é exibido, persistido ou inclu�
 na saída. O recurso deve existir no Authorization Services do client dokpod-api.
 
 .PARAMETER BaseUrl
-URL do Keycloak sem barra final. Padrão: http://localhost:8080.
+URL do Keycloak sem barra final. Padrão: https://localhost:7443 (gateway da plataforma altivy-identity).
 
 .PARAMETER Realm
 Realm da aplicação. Padrão: dokpod.
@@ -60,7 +60,7 @@ argumentos persistidos, arquivos ou logs.
 [CmdletBinding(PositionalBinding = $false)]
 param(
     [ValidatePattern('^https?://')]
-    [string] $BaseUrl = 'http://localhost:8080',
+    [string] $BaseUrl = 'https://localhost:7443',
 
     [ValidatePattern('^[a-z0-9-]+$')]
     [string] $Realm = 'dokpod',
