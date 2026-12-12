@@ -18,7 +18,7 @@ O plano de controle precisa ter implantação reproduzível e não depender de r
 - acesso seguro ao Unix socket ou named pipe local;
 - identidade federada, MFA, SSO e autorização por ambiente;
 - tokens fora do browser e falha fechada na API;
-- estrutura de monorepo compatível com o padrão validado no AltivyNotes.
+- estrutura de monorepo compatível com o padrão validado no Nodra.
 
 ## Opções consideradas
 
@@ -51,7 +51,7 @@ Centraliza identidade e autorização, mantém tokens fora do browser e permite 
 - O agente é o **único responsável** por coletar dados e comunicar-se entre a API do plano de controle e as engines de container (Docker ou Podman). A API nunca acessa diretamente os sockets ou APIs das engines. Sem o agente em execução em uma determinada máquina, a API sozinha não terá nenhum conhecimento ou visibilidade sobre os containers em execução nessa máquina.
 - Em máquinas **Windows**, o agente é um Worker Service .NET 10 publicado self-contained e instalado como **Windows Service** (programa de serviço) para coletar e operar os containers Windows/engine do host, sem exigir runtime .NET pré-instalado.
 - Em máquinas **Linux** ou em máquinas/hosts contendo **Docker Desktop** ou **Podman Desktop**, o agente pode e deve ser lançado em **container OCI**, montando o socket local da engine.
-- O monorepo segue a organização geral do AltivyNotes, com hosts em `backend/apps`, bibliotecas em `backend/libs`, frontend, contratos, testes e deployment separados.
+- O monorepo segue a organização geral do Nodra, com hosts em `backend/apps`, bibliotecas em `backend/libs`, frontend, contratos, testes e deployment separados.
 - Keycloak é a plataforma externa obrigatória para autenticação e decisão de autorização de usuários.
 - A identidade técnica dos agentes permanece independente, por mTLS e certificado individual por ambiente.
 

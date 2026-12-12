@@ -11,7 +11,7 @@
 ## Contexto
 
 O Dokpod não tem caminho de instalação para quem está fora do projeto. A única stack (`deploy/e2e`) é de laboratório:
-- depende da plataforma `altivy-identity` (rede `identity-global` e caminhos do AltivyNotes);
+- depende da plataforma `altivy-identity` (rede `identity-global` e caminhos do Nodra);
 - roda com `ASPNETCORE_ENVIRONMENT=Development`;
 - usa IPs fixos e a role administrativa do PostgreSQL.
 

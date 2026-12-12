@@ -187,7 +187,7 @@ quando `-Expected allowed` ou `-Expected denied` não for atendido.
 ## Provisionar recurso e permission UMA
 
 O script `tools/scripts/provision-environment-authorization.ps1` segue o
-padrão do AltivyNotes para cadastrar o recurso e ligar uma policy a uma
+padrão do Nodra para cadastrar o recurso e ligar uma policy a uma
 permission do client `dokpod-api`. Ele usa credencial administrativa somente
 durante a reconciliação; a API em runtime não usa essa credencial.
 
