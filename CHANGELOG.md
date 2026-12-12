@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.13.0](https://github.com/altivy-it/dokpod/compare/v0.12.4...v0.13.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deploy:** a stack local altivy-keycloak-lab deixa de existir; os scripts de Keycloak usam https://localhost:7443 como BaseUrl padrão.
+
+### Corrigido
+
+* **api:** impeça que a reconexão do agente cancele a leitura de comandos da outra sessão ([#186](https://github.com/altivy-it/dokpod/issues/186)) ([50050c3](https://github.com/altivy-it/dokpod/commit/50050c32403e82df0222f026c7e55b28813d6f1f))
+* **deploy:** remova a stack Keycloak legada e use só a plataforma altivy-identity ([#195](https://github.com/altivy-it/dokpod/issues/195)) ([ca3ab45](https://github.com/altivy-it/dokpod/commit/ca3ab459d84a3d6dbc35d3d41a3b95cfca623a83))
+
 ## [0.12.4](https://github.com/altivy-it/dokpod/compare/v0.12.3...v0.12.4) (2026-11-27)
 
 
