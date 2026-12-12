@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Spec 031 T061 (U4): variante Business do Dockerfile ao lado. O workflow gerenciado de imagens não aceita
 # build-arg; este arquivo só muda o padrão de DOKPOD_EDITION e os rótulos (BusinessDockerfileTests impede outra divergência).
-FROM lzocateli/dotnet-sdk:10.0.403-noble-v1 AS build
+FROM lzocateli/dotnet-sdk:10.0.404-noble-v1 AS build
 USER root
 WORKDIR /src
 
