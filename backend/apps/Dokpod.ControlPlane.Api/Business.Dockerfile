@@ -43,9 +43,11 @@ LABEL org.opencontainers.image.title="dokpod-api-business" \
     org.opencontainers.image.url="https://github.com/altivy-it/dokpod"
 WORKDIR /app
 USER root
+# CVE-2026-150246 (HIGH, corrigida em 1:4.13+dfsg1-4ubuntu3.4): a base 10.0.16-noble-v1 traz login/passwd vulneráveis.
 # CVE-2026-109518 (HIGH, sem correção): o apt só serve ao build; não fica na imagem final, que não instala pacotes em execução.
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends curl \
+    && apt-get install --yes --no-install-recommends --only-upgrade login passwd \
     && apt-get purge --yes --allow-remove-essential apt libapt-pkg6.0t64 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=publish /app/publish ./
